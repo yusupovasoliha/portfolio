@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Rayxona Sayti</title>
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body {height:100vh;background:linear-gradient(135deg,#1d2b64,#f8cdda);display:flex;justify-content:center;align-items:center;color:white;}
+    .card {background:rgba(255,255,255,0.1);backdrop-filter:blur(15px);border-radius:20px;padding:40px;width:400px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,0.3);animation:fadeIn 1s ease;}
+    h1 {margin-bottom:20px;font-size:28px;}
+    input {width:100%;padding:12px;border-radius:10px;border:none;margin-bottom:15px;font-size:16px;outline:none;}
+    button {width:100%;padding:12px;border-radius:10px;border:none;background:#ff7eb3;color:white;font-size:16px;cursor:pointer;transition:0.3s;}
+    button:hover {background:#ff4f91;transform:scale(1.05);}
+    .result {margin-top:20px;padding:15px;border-radius:15px;background:rgba(255,255,255,0.2);display:none;white-space:pre-line;}
+    @keyframes fadeIn {from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>🔍 Qidiruv</h1>
+  <input type="text" id="search" placeholder="Ism yozing...">
+  <button onclick="qidir()">Qidir</button>
+  <div id="natija" class="result"></div>
+</div>
+
+<script>
+const odamlar = {
+  "rayxona": `🌸 Ism: Rayxona
+🎂 Yosh: 11
+📅 Tug'ilgan sana: 2014-yil 14-iyul
+🏫 Sinf: 6-sinf, 24-maktab
+📍 Manzil: Namangan, Dambog' Yangi Asr 45-uy
+📚 Qiziqishi: kitob o'qish
+💻 Qiziqadi: IT va xitoy tili
+🌧 Yaxshi ko'radi: yomg'ir`,
+
+  "abdullox": `👦 Ism: Abdullox
+🎂 Yosh: 16
+📅 Tug'ilgan sana: 2009-yil 5-dekabr
+🏫 Sinf: 10-sinf, 24-maktab
+📍 Manzil: Galcha, Oqyer 67-uy
+💼 Mashg'uloti: savdo (do'konda ishlaydi)
+💻 Qiziqadi: IT, rus tili, savdo
+🌿 Yaxshi ko'radi: toza havo`
+};
+
+function qidir() {
+  const input = document.getElementById("search").value.toLowerCase();
+  const natija = document.getElementById("natija");
+
+  if (odamlar[input]) {
+    natija.style.display = "block";
+    natija.innerText = odamlar[input];
+  } else {
+    natija.style.display = "block";
+    natija.innerText = "❌ Bunday odam topilmadi";
+  }
+}
+</script>
+
+</body>
+</html>
